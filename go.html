@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>دوزنها</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;background:#f5f2ec;color:#1f1c18;font:600 16px/1.6 system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+@media (prefers-color-scheme:dark){body{background:#131210;color:#f1ece4}}
+</style>
+</head>
+<body>
+<div>…</div>
+<script>
+/* صفحة وسيطة: تطبيق دوزنها يفتح يوتيوب عبرها ومعه إثبات الاشتراك بعد علامة # (لا يُرسل لأي خادم).
+   إضافة دوزنها في Firefox تقرأه ثم تنتقل إلى يوتيوب. بدون الإضافة ننتقل مباشرة. */
+(function () {
+  var m = /[#&]u=([^&]+)/.exec(location.hash), u = '';
+  try { u = m ? decodeURIComponent(m[1]) : ''; } catch (e) {}
+  if (!/^https:\/\/(m|www|music)\.youtube\.com\//.test(u)) u = 'https://m.youtube.com/';
+  setTimeout(function () { if (!document.documentElement.hasAttribute('data-dz-ext')) location.replace(u); }, 700);
+  setTimeout(function () { location.replace(u); }, 4000);
+})();
+</script>
+</body>
+</html>
