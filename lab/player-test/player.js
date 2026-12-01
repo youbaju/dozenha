@@ -220,7 +220,7 @@ function css(v){ return getComputedStyle(document.documentElement).getPropertyVa
 function draw(){
   if (!buf) return;
   var dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
-  if (cv.width !== Math.round(w * dpr)){ cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)){ cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); } // العرض أو الارتفاع (التصغير التلقائي يغيّر الارتفاع)
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
   var dur = buf.duration, px = function(t){ return t / dur * w; };
   if (S.a != null){ var bx = S.b != null ? px(S.b) : px(curTime()); g.fillStyle = css('--loop'); g.fillRect(px(S.a), 0, Math.max(2, bx - px(S.a)), h); }
@@ -244,6 +244,7 @@ cv.addEventListener('pointerdown', function(e){
 });
 (function loop(){ if (S.playing) draw(); requestAnimationFrame(loop); })();
 window.addEventListener('resize', draw);
+try { new ResizeObserver(function(){ draw(); }).observe(cv); } catch (e) {} // أي تغيّر في حجم الموجة (التصغير التلقائي مثلاً) يعيد رسمها
 
 /* ================= التحكم ================= */
 var IC_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>', IC_PAUSE = '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';

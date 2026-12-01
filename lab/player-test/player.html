@@ -412,6 +412,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     b.classList.remove('tight', 'tighter');
     if (over()) b.classList.add('tight');
     if (over()) b.classList.add('tighter');
+    try { if (typeof draw === 'function') draw(); } catch (e) {} // نعيد رسم الموجة بالارتفاع الجديد
   }
   window.dzFit = fit;
   window.addEventListener('resize', fit);
