@@ -187,6 +187,7 @@ function loadFile(f){
       hopOut = chans.map(function(){ return new Float32Array(st.H); });
       resetFifo();
       $('fname').textContent = f.name;
+      setTimeout(function(){ if (window.dzFit) window.dzFit(); }, 50);
       $('tdur').textContent = fmt(b.duration);
       computePeaks(); ensureNode(); render(); draw();
       if (DZ_TUNE) detectTune(chans, b.sampleRate); else { TU.target = null; renderTune(); } detectTempo(chans, b.sampleRate);
@@ -679,6 +680,7 @@ document.addEventListener('click', function (e) {
     if (!panes[k]) k = 'p';
     Object.keys(panes).forEach(function(x){ var el = document.getElementById(panes[x]); if (el) el.hidden = x !== k; });
     document.querySelectorAll('.tabs .tab').forEach(function(b){ var on = b.dataset.tab === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    if (window.dzFit) window.dzFit();
   }
   document.querySelectorAll('.tabs .tab').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
   window.dzTabDefault = function(){ show('p'); };

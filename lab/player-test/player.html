@@ -304,6 +304,25 @@ input,textarea{-webkit-user-select:text;user-select:text}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .blk .tune .tr>.now{color:#7fd39a}}
   @media (max-width:370px){.blk .tune .tr>.now,.orig,.orig .tv{font-size:11.5px}.blk .ttl{font-size:14px}.blk .tune .tr{gap:5px}}
   @media (max-height:780px){#paneP{padding:8px}.blk{padding:7px 8px 2px;margin-bottom:7px}.blk .tune{margin-bottom:6px!important}}
+  /* شريط العنوان المصغّر: يوفّر مساحة حتى تكفي الصفحة الشاشة في كل الجوالات */
+  header.hdr{margin-bottom:8px!important;gap:10px!important}
+  header .hbtn{height:34px!important;min-height:34px!important;min-width:34px!important;border-radius:10px!important;font-size:13px!important}
+  header #home.hbtn,header #themebtn.hbtn{width:34px!important}
+  header #langbtn.hbtn{padding:0 8px!important}
+  .htitle h1{font-size:18px!important;gap:6px!important}.htitle h1 svg{width:24px!important;height:24px!important}
+  .htitle .tag{font-size:11.5px!important;margin-top:0!important;padding-inline-start:30px!important}
+  /* تصغير تلقائي إذا كانت الصفحة أطول من الشاشة (جوال قصير أو شريط المتصفح): درجتان */
+  body.tight canvas{height:40px!important}
+  body.tight #player > .card:first-child{padding-top:8px!important;padding-bottom:8px!important}
+  body.tight .transport{margin-top:6px!important}
+  body.tight .transport button.rb{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
+  body.tight .transport button#play.rb{width:48px!important;height:48px!important;min-width:48px!important}
+  body.tight .allreset{min-height:38px!important;margin-bottom:8px!important}
+  body.tight .lmini button{min-height:32px!important;height:32px!important}
+  body.tighter .lhint2{display:none!important}
+  body.tighter canvas{height:34px!important}
+  body.tighter .tabs .tab{height:30px!important;min-height:30px!important}
+  body.tighter .tabs .tab.on{height:34px!important;min-height:34px!important}
 </style>
 </head>
 <body>
@@ -384,5 +403,21 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <script src="mp4-muxer.js"></script>
 <script src="tuning.js"></script>
 <script src="player.js"></script>
+<script>
+/* إذا كانت الصفحة أطول من الشاشة نصغّرها درجة، ثم درجة ثانية */
+(function(){
+  function fit(){
+    var b = document.body; if (!b) return;
+    var over = function(){ return document.documentElement.scrollHeight > window.innerHeight + 1; };
+    b.classList.remove('tight', 'tighter');
+    if (over()) b.classList.add('tight');
+    if (over()) b.classList.add('tighter');
+  }
+  window.dzFit = fit;
+  window.addEventListener('resize', fit);
+  try { document.fonts.ready.then(fit); } catch (e) {}
+  setTimeout(fit, 600);
+})();
+</script>
 </body>
 </html>
