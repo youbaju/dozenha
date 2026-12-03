@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var t=null,app=false;try{var q=location.search;t=(q.match(/[?&]theme=(dark|light)/)||[])[1]||sessionStorage.getItem("dzTheme");if(t)sessionStorage.setItem("dzTheme",t);if(/[?&]lang=(ar|en)/.test(q)&&/[?&]theme=/.test(q))sessionStorage.setItem("dzApp","1");app=sessionStorage.getItem("dzApp")==="1";}catch(e){}if(t)document.documentElement.setAttribute("data-theme",t);if(app)document.documentElement.classList.add("from-app");if(app&&/; wv\)/.test(navigator.userAgent))document.documentElement.classList.add("in-app-wv");})();</script>
+<script>(function(){var t=null,app=false;try{var q=location.search+"&"+(location.hash.split("?")[1]||"");t=(q.match(/[?&]theme=(dark|light)/)||[])[1]||sessionStorage.getItem("dzTheme");if(t)sessionStorage.setItem("dzTheme",t);if(/[?&]lang=(ar|en)/.test(q)&&/[?&]theme=/.test(q))sessionStorage.setItem("dzApp","1");app=sessionStorage.getItem("dzApp")==="1";}catch(e){}if(t)document.documentElement.setAttribute("data-theme",t);if(app)document.documentElement.classList.add("from-app");if(app&&/; wv\)/.test(navigator.userAgent))document.documentElement.classList.add("in-app-wv");})();</script>
 <script>(function(){try{if(!document.documentElement.classList.contains("from-app"))return;var wv=/; wv\)/.test(navigator.userAgent),mob=/Android|iPhone|Mobile/.test(navigator.userAgent);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank")return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();location.replace(u.href);},true);document.addEventListener("DOMContentLoaded",function(){var l=document.getElementById("langbtn");if(!l||(mob&&!wv))return;var en=document.documentElement.lang==="en"||document.body.classList.contains("lang-en");var b=document.createElement("button");b.className="backapp";b.type="button";b.dir=en?"ltr":"rtl";b.innerHTML=(en?'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')+"<span>"+(en?"Back":"رجوع")+"</span>";b.style.cssText="display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:800;font-size:14px;white-space:nowrap;flex-shrink:0;cursor:pointer";b.onclick=function(){if(wv){history.back();return;}window.close();setTimeout(function(){history.back();},300);};l.parentNode.insertBefore(b,l.parentNode.firstChild);});}catch(e){}})();</script>
 <title>طريقة الاستخدام – دوزنها</title>
 <meta name="description" content="Control the pitch & speed of any song — from YouTube, WhatsApp or your device">
@@ -250,7 +250,7 @@ footer a{color:var(--muted)}
 <li><span class="ar"><b>زر المظهر:</b> في الشاشة الرئيسية يظهر «داكن / فاتح»، و في مشغّل الملفات أيقونة 🌙 / ☀️. يتبع وضع جوالك تلقائياً حتى تختار بنفسك. لوحة يوتيوب داكنة دائماً لتناسب يوتيوب.</span><span class="en"><b>Appearance button:</b> on the home screen it shows “Dark / Light”, and in the file player a 🌙 / ☀️ icon. It follows your phone’s mode until you choose. The YouTube panel is always dark to match YouTube.</span></li>
 <li><span class="ar"><b>أماكن الأزرار ثابتة:</b> عند تغيير اللغة يتغير النص فقط، و تبقى الأزرار في أماكنها.</span><span class="en"><b>Buttons stay put:</b> when you change the language only the text changes; the buttons keep their positions.</span></li>
 </ul><p><a class="totoc" href="#toc"><span class="ar">↑ رجوع للفهرس</span><span class="en">↑ Back to index</span></a></p></section><section class="hsec" id="help"><h2>15. <span class="ar">حل المشاكل</span><span class="en">Troubleshooting</span></h2>
-<details id="nobtn"><summary><span class="ar">لا يظهر زر دوزنها على يوتيوب</span><span class="en">The Dozenha button doesn’t appear on YouTube</span></summary>
+<details id="nobtn" style="scroll-margin-top:84px"><summary><span class="ar">لا يظهر زر دوزنها على يوتيوب</span><span class="en">The Dozenha button doesn’t appear on YouTube</span></summary>
 <ol>
 <li><span class="ar">حدّث صفحة يوتيوب، أو أغلقها بزر ✕ و افتحها من جديد بزر «افتح يوتيوب مع دوزنها».</span><span class="en">Reload the YouTube page, or close it with ✕ and open it again with “Open YouTube with Dozenha”.</span></li>
 <li><span class="ar">تأكد أن إضافة دوزنها موجودة في Firefox: اضغط الزر أدناه فتفتح صفحة الإضافة في Firefox. إذا ظهر زر «إضافة إلى Firefox» فاضغطه ثم «إضافة». و إذا ظهر زر «إزالة» فالإضافة مثبتة.</span><span class="en">Make sure the Dozenha add-on is in Firefox: tap the button below to open the add-on page in Firefox. If you see “Add to Firefox”, tap it, then “Add”. If you see “Remove”, the add-on is already installed.</span></li>
@@ -269,7 +269,7 @@ footer a{color:var(--muted)}
 
 
 <script>
-(function(){function op(){var h=location.hash.slice(1);if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;setTimeout(function(){d.scrollIntoView({block:'start'});},60);}}window.addEventListener('hashchange',op);if(document.readyState!=='loading')op();else document.addEventListener('DOMContentLoaded',op);})();
+(function(){function op(){var h=location.hash.slice(1).split('?')[0];if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;var u=0,go=function(){if(!u)d.scrollIntoView({block:'start'});};['touchstart','wheel'].forEach(function(e){window.addEventListener(e,function(){u=1;},{once:true,passive:true});});[60,400,1000,2000,3500].forEach(function(t){setTimeout(go,t);});window.addEventListener('load',go);}}window.addEventListener('hashchange',op);if(document.readyState!=='loading')op();else document.addEventListener('DOMContentLoaded',op);})();
 
 /* بحث فوري داخل الشرح: يفحص عنوان ومحتوى كل قسم باللغة المعروضة، ويعرض نتائج قابلة للضغط */
 (function(){
@@ -314,7 +314,7 @@ footer a{color:var(--muted)}
 (function(){
   var KEY='dz_lang';
   function detect(){var l=(navigator.languages&&navigator.languages[0])||navigator.language||'ar';return /^ar/i.test(l)?'ar':'en';}
-  var lang=detect(); try{var s=localStorage.getItem(KEY); if(s==='ar'||s==='en') lang=s;}catch(e){} try{var q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1]; if(q){lang=q; try{localStorage.setItem(KEY,q);}catch(e){}}}catch(e){}
+  var lang=detect(); try{var s=localStorage.getItem(KEY); if(s==='ar'||s==='en') lang=s;}catch(e){} try{var q=((location.search+"&"+(location.hash.split("?")[1]||"")).match(/[?&]lang=(ar|en)/)||[])[1]; if(q){lang=q; try{localStorage.setItem(KEY,q);}catch(e){}}}catch(e){}
   function apply(){
     document.body.classList.remove('lang-ar','lang-en'); document.body.classList.add('lang-'+lang);
     document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
