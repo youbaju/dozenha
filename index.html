@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){var t=null,app=false;try{var q=location.search;t=(q.match(/[?&]theme=(dark|light)/)||[])[1]||sessionStorage.getItem("dzTheme");if(t)sessionStorage.setItem("dzTheme",t);if(/[?&]lang=(ar|en)/.test(q)&&/[?&]theme=/.test(q))sessionStorage.setItem("dzApp","1");app=sessionStorage.getItem("dzApp")==="1";}catch(e){}if(t)document.documentElement.setAttribute("data-theme",t);if(app)document.documentElement.classList.add("from-app");if(app&&/; wv\)/.test(navigator.userAgent))document.documentElement.classList.add("in-app-wv");})();</script>
 <script>(function(){try{if(!document.documentElement.classList.contains("from-app"))return;var wv=/; wv\)/.test(navigator.userAgent),mob=/Android|iPhone|Mobile/.test(navigator.userAgent);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank")return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();location.replace(u.href);},true);document.addEventListener("DOMContentLoaded",function(){var l=document.getElementById("langbtn");if(!l||(mob&&!wv))return;var en=document.documentElement.lang==="en"||document.body.classList.contains("lang-en");var b=document.createElement("button");b.className="backapp";b.type="button";b.dir=en?"ltr":"rtl";b.innerHTML=(en?'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')+"<span>"+(en?"Back":"رجوع")+"</span>";b.style.cssText="display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:800;font-size:14px;white-space:nowrap;flex-shrink:0;cursor:pointer";b.onclick=function(){if(wv){history.back();return;}window.close();setTimeout(function(){history.back();},300);};l.parentNode.insertBefore(b,l.parentNode.firstChild);});}catch(e){}})();</script>
-<title>دوزنها – تحكّم في دوزان و سرعة أي أغنية</title>
+<title>دوزنها – تحكّم في دوزان و سرعة أي أغنية</title>
 <meta name="description" content="Control the pitch & speed of any song — from YouTube, WhatsApp or your device">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -59,6 +59,7 @@ nav .links a:hover,nav .links a.on{opacity:1;color:var(--accent)}
 .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
 .btn.primary{background:var(--accent);color:#fff}
+.fixcta{text-align:center;margin:12px 0 4px}.fixcta .btn{width:auto;margin-top:0}
 .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .btn.soon{opacity:.6;pointer-events:none}
 .note-small{font-size:14px;color:#cbbfae;margin-top:12px}
@@ -143,7 +144,7 @@ footer a{color:var(--muted)}
 <header class="hero"><div class="wrap">
   <img src="icon.svg" alt="">
   <h1><span class="ar">دوزنها</span><span class="en">Dozenha</span></h1>
-  <p><span class="ar">تحكّم في دوزان و سرعة أي أغنية… من يوتيوب أو واتساب أو جهازك</span><span class="en">Control the pitch & speed of any song — from YouTube, WhatsApp or your device</span></p>
+  <p><span class="ar">تحكّم في دوزان و سرعة أي أغنية… من يوتيوب أو واتساب أو جهازك</span><span class="en">Control the pitch & speed of any song — from YouTube, WhatsApp or your device</span></p>
   <div class="cta">
     <a class="btn primary" href="https://play.google.com/store/apps/details?id=app.dozenha" target="_blank" rel="noopener"><span class="ar">▶ جرّب مجاناً على Google Play</span><span class="en">▶ Try free on Google Play</span></a><a class="btn ghost" href="help.html"><span class="ar">طريقة الاستخدام</span><span class="en">How it works</span></a>
   </div>
@@ -152,14 +153,14 @@ footer a{color:var(--muted)}
 </div></header>
 
 <section><div class="wrap">
-  <h2><span class="ar">كل ما يحتاجه المغنّي و العازف</span><span class="en">Everything singers and players need</span></h2>
+  <h2><span class="ar">كل ما يحتاجه المغنّي و العازف</span><span class="en">Everything singers and players need</span></h2>
   <div class="grid">
-    <div class="card"><div class="ico">🎤</div><h3><span class="ar">غنِّ على طبقة صوتك</span><span class="en">Sing in your own key</span></h3><p><span class="ar">افتح موسيقى الأغنية بدون صوت المغني (فيديوهات الكاريوكي على يوتيوب) و انقلها لطبقة صوتك.</span><span class="en">Open a song’s music without the singer (karaoke videos on YouTube) and move it to your key.</span></p></div>
+    <div class="card"><div class="ico">🎤</div><h3><span class="ar">غنِّ على طبقة صوتك</span><span class="en">Sing in your own key</span></h3><p><span class="ar">افتح موسيقى الأغنية بدون صوت المغني (فيديوهات الكاريوكي على يوتيوب) و انقلها لطبقة صوتك.</span><span class="en">Open a song’s music without the singer (karaoke videos on YouTube) and move it to your key.</span></p></div>
     <div class="card"><div class="ico"><svg width="42" height="34" viewBox="0 0 34 28" aria-hidden="true" style="display:block"><line x1="3" y1="14" x2="31" y2="14" stroke="var(--accent2)" stroke-width="5" stroke-linecap="round"/><line x1="3" y1="14" x2="20" y2="14" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="14" r="6.5" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/></svg></div><h3><span class="ar">الطبقة (الدوزان)</span><span class="en">Pitch</span></h3><p><span class="ar">ارفع الطبقة أو اخفضها بضغطة، أو اضبطها بدقة على دوزان آلتك.</span><span class="en">Raise or lower the pitch in one tap, or fine-tune it to your instrument.</span></p></div>
-    <div class="card"><div class="ico">⏱️</div><h3><span class="ar">السرعة</span><span class="en">Speed</span></h3><p><span class="ar">بطّئ الأغنية للتمرين أو سرّعها، و الطبقة تبقى كما هي.</span><span class="en">Slow a song down to practice, or speed it up — the pitch stays the same.</span></p></div>
-    <div class="card"><div class="ico">🔁</div><h3><span class="ar">تكرار المقاطع و حفظها</span><span class="en">Loop and save sections</span></h3><p><span class="ar">كرّر الجملة الصعبة حتى تتقنها، و احفظها بطبقتها و سرعتها لترجع لها بضغطة.</span><span class="en">Loop a tricky phrase until you master it, and save it with its pitch and tempo.</span></p></div>
+    <div class="card"><div class="ico">⏱️</div><h3><span class="ar">السرعة</span><span class="en">Speed</span></h3><p><span class="ar">بطّئ الأغنية للتمرين أو سرّعها، و الطبقة تبقى كما هي.</span><span class="en">Slow a song down to practice, or speed it up — the pitch stays the same.</span></p></div>
+    <div class="card"><div class="ico">🔁</div><h3><span class="ar">تكرار المقاطع و حفظها</span><span class="en">Loop and save sections</span></h3><p><span class="ar">كرّر الجملة الصعبة حتى تتقنها، و احفظها بطبقتها و سرعتها لترجع لها بضغطة.</span><span class="en">Loop a tricky phrase until you master it, and save it with its pitch and tempo.</span></p></div>
     <div class="card"><div class="ico">▶️</div><h3><span class="ar">يوتيوب</span><span class="en">YouTube</span></h3><p><span class="ar">لوحة دوزنها تظهر فوق الفيديو مباشرة.</span><span class="en">The Dozenha panel appears right over the video.</span></p></div>
-    <div class="card"><div class="ico">📂</div><h3><span class="ar">ملفات جوالك و تسجيلات واتساب</span><span class="en">Your files & WhatsApp recordings</span></h3><p><span class="ar">غيّر طبقة و سرعة أي أغنية أو تسجيل، و نزّله و أرسله، مجاناً.</span><span class="en">Change the pitch and speed of any song or recording, then download and share it — free.</span></p></div>
+    <div class="card"><div class="ico">📂</div><h3><span class="ar">ملفات جوالك و تسجيلات واتساب</span><span class="en">Your files & WhatsApp recordings</span></h3><p><span class="ar">غيّر طبقة و سرعة أي أغنية أو تسجيل، و نزّله و أرسله، مجاناً.</span><span class="en">Change the pitch and speed of any song or recording, then download and share it — free.</span></p></div>
   </div>
 </div></section>
 
@@ -168,8 +169,8 @@ footer a{color:var(--muted)}
   <div class="card">
     <ol class="steps">
       <li><span class="ar">ثبّت تطبيق دوزنها من Google Play.</span><span class="en">Install the Dozenha app from Google Play.</span></li>
-      <li><span class="ar">اتبع شاشة الإعداد: ثبّت Firefox و أضف دوزنها إليه (مرة واحدة).</span><span class="en">Follow the setup screen: install Firefox and add Dozenha to it (once).</span></li>
-      <li><span class="ar">اضغط «افتح يوتيوب مع دوزنها»، و ابدأ التمرين.</span><span class="en">Tap “Open YouTube with Dozenha” and start practicing.</span></li>
+      <li><span class="ar">اتبع شاشة الإعداد: ثبّت Firefox و أضف دوزنها إليه (مرة واحدة).</span><span class="en">Follow the setup screen: install Firefox and add Dozenha to it (once).</span></li>
+      <li><span class="ar">اضغط «افتح يوتيوب مع دوزنها»، و ابدأ التمرين.</span><span class="en">Tap “Open YouTube with Dozenha” and start practicing.</span></li>
     </ol>
     <p style="margin:6px 0 0"><a href="help.html"><span class="ar">الشرح الكامل ←</span><span class="en">Full guide →</span></a></p>
   </div>
@@ -183,15 +184,15 @@ footer a{color:var(--muted)}
     <div class="card price best"><span class="badge"><span class="ar">الأوفر</span><span class="en">Best value</span></span><h3><span class="ar">سنوي</span><span class="en">Yearly</span></h3><div class="amt"><span class="ar">48.99 ريال</span><span class="en">SAR 48.99</span></div><p><span class="ar">سنوياً</span><span class="en">per year</span></p></div>
     <div class="card price"><h3><span class="ar">مدى الحياة</span><span class="en">Lifetime</span></h3><div class="amt"><span class="ar">149.99 ريال</span><span class="en">SAR 149.99</span></div><p><span class="ar">دفعة واحدة</span><span class="en">one-time</span></p></div>
   </div>
-  <p class="note-small" style="color:var(--muted)"><span class="ar">الأسعار في السعودية شاملة الضريبة، و في الدول الأخرى تظهر بعملتها داخل التطبيق. الاشتراك مرتبط بحساب Google، فينتقل معك لأي جوال أندرويد. مشغّل الملفات مجاني، و الاشتراك يفتح التحكم في يوتيوب. اقرأ <a href="terms.html">الشروط و سياسة الاسترجاع</a>.</span><span class="en">Prices in Saudi Arabia include tax; elsewhere they show in your currency inside the app. Your subscription is tied to your Google account, so it moves with you to any Android phone. The file player is free; the subscription unlocks YouTube control. Read the <a href="terms.html">terms and refund policy</a>.</span></p>
+  <p class="note-small" style="color:var(--muted)"><span class="ar">الأسعار في السعودية شاملة الضريبة، و في الدول الأخرى تظهر بعملتها داخل التطبيق. الاشتراك مرتبط بحساب Google، فينتقل معك لأي جوال أندرويد. مشغّل الملفات مجاني، و الاشتراك يفتح التحكم في يوتيوب. اقرأ <a href="terms.html">الشروط و سياسة الاسترجاع</a>.</span><span class="en">Prices in Saudi Arabia include tax; elsewhere they show in your currency inside the app. Your subscription is tied to your Google account, so it moves with you to any Android phone. The file player is free; the subscription unlocks YouTube control. Read the <a href="terms.html">terms and refund policy</a>.</span></p>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
   <h2><span class="ar">أسئلة شائعة</span><span class="en">FAQ</span></h2>
 
-  <details><summary><span class="ar">هل أقدر أغنّي على موسيقى أغنية بطبقة صوتي؟</span><span class="en">Can I sing over a song’s music in my own key?</span></summary><p><span class="ar">نعم، و هذا من أكثر استخداماته. افتح على يوتيوب موسيقى الأغنية بدون صوت المغني (فيديوهات الكاريوكي)، و ارفع أو اخفض الطبقة حتى تناسب صوتك، و احفظها في «مقاطعي» للمرة القادمة.</span><span class="en">Yes — it’s one of its most popular uses. Open a song’s music without the singer’s voice on YouTube (karaoke videos), raise or lower the pitch until it suits your voice, and save it in “My sections” for next time.</span></p></details>
+  <details><summary><span class="ar">هل أقدر أغنّي على موسيقى أغنية بطبقة صوتي؟</span><span class="en">Can I sing over a song’s music in my own key?</span></summary><p><span class="ar">نعم، و هذا من أكثر استخداماته. افتح على يوتيوب موسيقى الأغنية بدون صوت المغني (فيديوهات الكاريوكي)، و ارفع أو اخفض الطبقة حتى تناسب صوتك، و احفظها في «مقاطعي» للمرة القادمة.</span><span class="en">Yes — it’s one of its most popular uses. Open a song’s music without the singer’s voice on YouTube (karaoke videos), raise or lower the pitch until it suits your voice, and save it in “My sections” for next time.</span></p></details>
   <details><summary><span class="ar">هل يعمل على الآيفون أو الكمبيوتر؟</span><span class="en">Does it work on iPhone or a computer?</span></summary><p><span class="ar">لا. دوزنها يعمل على جوالات أندرويد فقط.</span><span class="en">No. Dozenha works on Android phones only.</span></p></details>
-  <details><summary><span class="ar">لماذا أحتاج Firefox؟</span><span class="en">Why do I need Firefox?</span></summary><p><span class="ar">لأن تطبيق يوتيوب لا يسمح بأي تحكم في الصوت. Firefox يسمح لدوزنها بالعمل داخل يوتيوب بطريقة نظامية. تثبّته مرة واحدة فقط، و تطبيق دوزنها يرشدك خطوة بخطوة.</span><span class="en">Because the YouTube app doesn’t allow any control over its sound. Firefox lets Dozenha work inside YouTube in a supported way. You install it once, and the Dozenha app guides you step by step.</span></p></details>
+  <details><summary><span class="ar">لماذا أحتاج Firefox؟</span><span class="en">Why do I need Firefox?</span></summary><p><span class="ar">لأن تطبيق يوتيوب لا يسمح بأي تحكم في الصوت. Firefox يسمح لدوزنها بالعمل داخل يوتيوب بطريقة نظامية. تثبّته مرة واحدة فقط، و تطبيق دوزنها يرشدك خطوة بخطوة.</span><span class="en">Because the YouTube app doesn’t allow any control over its sound. Firefox lets Dozenha work inside YouTube in a supported way. You install it once, and the Dozenha app guides you step by step.</span></p></details>
   <details><summary><span class="ar">إذا غيّرت جوالي، هل أشترك من جديد؟</span><span class="en">If I change phones, do I subscribe again?</span></summary><p><span class="ar">لا. الاشتراك مرتبط بحساب Google الذي اشتريت به، فيعمل على جوالك الجديد عندما تستخدم نفس الحساب.</span><span class="en">No. Your subscription is tied to the Google account you bought it with, so it works on your new phone with the same account.</span></p></details>
   <details><summary><span class="ar">هل يُرفع صوتي أو أغانيّ إلى الإنترنت؟</span><span class="en">Are my songs uploaded anywhere?</span></summary><p><span class="ar">لا. كل المعالجة تتم على جوالك. اقرأ <a href="privacy.html">سياسة الخصوصية</a>.</span><span class="en">No. All processing happens on your phone. Read the <a href="privacy.html">privacy policy</a>.</span></p></details>
 </div></section>
