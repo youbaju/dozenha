@@ -25,9 +25,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 
 @font-face{font-family:DZCairo;src:url(fonts/cairo-arabic-wght-normal.woff2) format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:DZCairo;src:url(fonts/cairo-latin-wght-normal.woff2) format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--bg:#f6f3ee;--card:#fffdf9;--fg:#1f1c18;--muted:#6f675d;--line:#e4ddd2;--accent:#b5651d;--accent2:#f1dcc6;--hero:#2a2622}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131210;--card:#1d1b18;--fg:#f1ece4;--muted:#a59d91;--line:#332f29;--accent:#e0954f;--accent2:#4a3019;--hero:#0d0c0b}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#131210;--card:#1d1b18;--fg:#f1ece4;--muted:#a59d91;--line:#332f29;--accent:#e0954f;--accent2:#4a3019;--hero:#0d0c0b}
+:root{--bg:#f6f3ee;--card:#fffdf9;--fg:#1f1c18;--muted:#3f3a33;--line:#e4ddd2;--accent:#b5651d;--accent2:#f1dcc6;--hero:#2a2622}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131210;--card:#1d1b18;--fg:#f1ece4;--muted:#e2dbd0;--line:#332f29;--accent:#e0954f;--accent2:#4a3019;--hero:#0d0c0b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131210;--card:#1d1b18;--fg:#f1ece4;--muted:#e2dbd0;--line:#332f29;--accent:#e0954f;--accent2:#4a3019;--hero:#0d0c0b}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 DZCairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
@@ -131,8 +131,10 @@ body.not-android .notandroid{display:block}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 footer a{color:var(--muted)}
+input::placeholder{color:var(--muted);opacity:1}
 @media (max-width:640px){nav .links{gap:10px;font-size:13px}.hero h1{font-size:32px}.hero p{font-size:17px}.brand span{display:none}}
 @media (max-width:400px){nav .wrap{gap:8px}nav .links{gap:7px;font-size:12px}.langbtn{min-width:34px!important;padding:0 6px!important}.brand img{width:28px;height:28px}}
+@media (max-width:480px){.doc h1{font-size:25px!important;line-height:1.35}.doc h2{font-size:19px!important}section h2{font-size:22px!important;line-height:1.4}}
 </style>
 </head>
 <body class="lang-ar" data-title-ar="سياسة الخصوصية – دوزنها" data-title-en="Privacy policy – Dozenha">
@@ -205,5 +207,11 @@ footer a{color:var(--muted)}
   apply();
 })();
 </script>
+<script>/* روابط الأسفل في سطر واحد: يصغر خطها قليلاً إذا لم تتسع */
+(function(){function fit(){var b=document.querySelector('footer .flinks');if(!b)return;var a=[].filter.call(b.querySelectorAll('a'),function(x){return x.offsetParent});if(!a.length)return;a.forEach(function(x){x.style.fontSize='';x.style.padding=''});var fs=parseFloat(getComputedStyle(a[0]).fontSize),n=0;function one(){return a[a.length-1].offsetTop===a[0].offsetTop}while(!one()&&n++<10){fs-=.5;a.forEach(function(x){x.style.fontSize=fs+'px';x.style.padding='0 6px'})}}
+addEventListener('load',fit);addEventListener('resize',fit);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#langbtn'))setTimeout(fit,50)})})();</script>
+<script>/* كل العناوين في سطر واحد على الجوال: إذا لم يتسع العنوان يصغر خطه قليلاً حتى يتسع */
+(function(){function fit(){if(innerWidth>700)return;[].forEach.call(document.querySelectorAll('h1,h2,h3'),function(h){if(!h.offsetParent)return;h.style.removeProperty('font-size');h.style.whiteSpace='nowrap';var fs=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>h.clientWidth+1&&fs>15&&n++<40){fs-=.5;h.style.setProperty('font-size',fs+'px','important')}})}
+addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#langbtn'))setTimeout(fit,50)})})();</script>
 </body>
 </html>

@@ -25,9 +25,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 
 @font-face{font-family:DZCairo;src:url(fonts/cairo-arabic-wght-normal.woff2) format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:DZCairo;src:url(fonts/cairo-latin-wght-normal.woff2) format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--bg:#f6f3ee;--card:#fffdf9;--fg:#1f1c18;--muted:#6f675d;--line:#e4ddd2;--accent:#b5651d;--accent2:#f1dcc6;--hero:#2a2622}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131210;--card:#1d1b18;--fg:#f1ece4;--muted:#a59d91;--line:#332f29;--accent:#e0954f;--accent2:#4a3019;--hero:#0d0c0b}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#131210;--card:#1d1b18;--fg:#f1ece4;--muted:#a59d91;--line:#332f29;--accent:#e0954f;--accent2:#4a3019;--hero:#0d0c0b}
+:root{--bg:#f6f3ee;--card:#fffdf9;--fg:#1f1c18;--muted:#3f3a33;--line:#e4ddd2;--accent:#b5651d;--accent2:#f1dcc6;--hero:#2a2622}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131210;--card:#1d1b18;--fg:#f1ece4;--muted:#e2dbd0;--line:#332f29;--accent:#e0954f;--accent2:#4a3019;--hero:#0d0c0b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131210;--card:#1d1b18;--fg:#f1ece4;--muted:#e2dbd0;--line:#332f29;--accent:#e0954f;--accent2:#4a3019;--hero:#0d0c0b}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 DZCairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
@@ -131,8 +131,10 @@ body.not-android .notandroid{display:block}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 footer a{color:var(--muted)}
+input::placeholder{color:var(--muted);opacity:1}
 @media (max-width:640px){nav .links{gap:10px;font-size:13px}.hero h1{font-size:32px}.hero p{font-size:17px}.brand span{display:none}}
 @media (max-width:400px){nav .wrap{gap:8px}nav .links{gap:7px;font-size:12px}.langbtn{min-width:34px!important;padding:0 6px!important}.brand img{width:28px;height:28px}}
+@media (max-width:480px){.doc h1{font-size:25px!important;line-height:1.35}.doc h2{font-size:19px!important}section h2{font-size:22px!important;line-height:1.4}}
 </style>
 </head>
 <body class="lang-ar" data-title-ar="دوزنها – تحكّم في دوزان و سرعة أي أغنية" data-title-en="Dozenha – Control the pitch & speed of any song">
@@ -147,16 +149,16 @@ footer a{color:var(--muted)}
   <h1><span class="ar">دوزنها</span><span class="en">Dozenha</span></h1>
   <p><span class="ar">تحكّم في دوزان و سرعة أي أغنية… من يوتيوب أو واتساب أو جهازك</span><span class="en">Control the pitch & speed of any song — from YouTube, WhatsApp or your device</span></p>
   <div class="cta">
-    <a class="btn primary" href="https://play.google.com/store/apps/details?id=app.dozenha" target="_blank" rel="noopener"><span class="ar">▶ جرّب مجاناً على Google Play</span><span class="en">▶ Try free on Google Play</span></a><a class="btn ghost" href="help.html"><span class="ar">طريقة الاستخدام</span><span class="en">How it works</span></a>
+    <a class="btn primary hide-in-app" href="https://play.google.com/store/apps/details?id=app.dozenha" target="_blank" rel="noopener"><span class="ar">▶ جرّب مجاناً على Google Play</span><span class="en">▶ Try free on Google Play</span></a><a class="btn ghost" href="help.html"><span class="ar">طريقة الاستخدام</span><span class="en">How it works</span></a>
   </div>
-  <div class="note-small"><span class="ar">تجربة مجانية 7 أيام · بدون بطاقة دفع</span><span class="en">7-day free trial · no card required</span></div>
+  <div class="note-small hide-in-app"><span class="ar">تجربة مجانية 7 أيام · بدون بطاقة دفع</span><span class="en">7-day free trial · no card required</span></div>
   <div class="notandroid"><span class="ar">دوزنها يعمل على <b>جوالات أندرويد</b> فقط. افتح هذه الصفحة من جوالك الأندرويد لتثبيته.</span><span class="en">Dozenha works on <b>Android phones</b> only. Open this page on your Android phone to install it.</span></div>
 </div></header>
 
 <section><div class="wrap">
   <h2><span class="ar">كل ما يحتاجه المغنّي و العازف</span><span class="en">Everything singers and players need</span></h2>
   <div class="grid">
-    <div class="card"><div class="ico">🎤</div><h3><span class="ar">غنِّ على طبقة صوتك</span><span class="en">Sing in your own key</span></h3><p><span class="ar">افتح موسيقى الأغنية بدون صوت المغني (فيديوهات الكاريوكي على يوتيوب) و انقلها لطبقة صوتك.</span><span class="en">Open a song’s music without the singer (karaoke videos on YouTube) and move it to your key.</span></p></div>
+    <div class="card"><div class="ico">🎤</div><h3><span class="ar">غنِّ على طبقة صوتك</span><span class="en">Sing in your own key</span></h3><p><span class="ar">افتح فيديوهات الكاريوكي على يوتيوب و انقلها لطبقة صوتك.</span><span class="en">Open karaoke videos on YouTube and move them to your key.</span></p></div>
     <div class="card"><div class="ico"><svg width="42" height="34" viewBox="0 0 34 28" aria-hidden="true" style="display:block"><line x1="3" y1="14" x2="31" y2="14" stroke="var(--accent2)" stroke-width="5" stroke-linecap="round"/><line x1="3" y1="14" x2="20" y2="14" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="14" r="6.5" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/></svg></div><h3><span class="ar">الطبقة (الدوزان)</span><span class="en">Pitch</span></h3><p><span class="ar">ارفع الطبقة أو اخفضها بضغطة، أو اضبطها بدقة على دوزان آلتك.</span><span class="en">Raise or lower the pitch in one tap, or fine-tune it to your instrument.</span></p></div>
     <div class="card"><div class="ico">⏱️</div><h3><span class="ar">السرعة</span><span class="en">Speed</span></h3><p><span class="ar">بطّئ الأغنية للتمرين أو سرّعها، و الطبقة تبقى كما هي.</span><span class="en">Slow a song down to practice, or speed it up — the pitch stays the same.</span></p></div>
     <div class="card"><div class="ico">🔁</div><h3><span class="ar">تكرار المقاطع و حفظها</span><span class="en">Loop and save sections</span></h3><p><span class="ar">كرّر الجملة الصعبة حتى تتقنها، و احفظها بطبقتها و سرعتها لترجع لها بضغطة.</span><span class="en">Loop a tricky phrase until you master it, and save it with its pitch and tempo.</span></p></div>
@@ -190,7 +192,7 @@ footer a{color:var(--muted)}
 <section style="padding-top:0"><div class="wrap">
   <h2><span class="ar">أسئلة شائعة</span><span class="en">FAQ</span></h2>
 
-  <details><summary><span class="ar">هل أقدر أغنّي على موسيقى أغنية بطبقة صوتي؟</span><span class="en">Can I sing over a song’s music in my own key?</span></summary><p><span class="ar">نعم، و هذا من أكثر استخداماته. افتح على يوتيوب موسيقى الأغنية بدون صوت المغني (فيديوهات الكاريوكي)، و ارفع أو اخفض الطبقة حتى تناسب صوتك، و احفظها في «المفضلة» للمرة القادمة.</span><span class="en">Yes — it’s one of its most popular uses. Open a song’s music without the singer’s voice on YouTube (karaoke videos), raise or lower the pitch until it suits your voice, and save it in “Favorites” for next time.</span></p></details>
+  <details><summary><span class="ar">هل أقدر أغنّي على موسيقى أغنية بطبقة صوتي؟</span><span class="en">Can I sing over a song’s music in my own key?</span></summary><p><span class="ar">نعم، و هذا من أكثر استخداماته. افتح فيديوهات الكاريوكي على يوتيوب، و ارفع أو اخفض الطبقة حتى تناسب صوتك، و احفظها في «المفضلة» للمرة القادمة.</span><span class="en">Yes — it’s one of its most popular uses. Open a karaoke video on YouTube, raise or lower the pitch until it suits your voice, and save it in “Favorites” for next time.</span></p></details>
   <details><summary><span class="ar">هل يعمل على الآيفون أو الكمبيوتر؟</span><span class="en">Does it work on iPhone or a computer?</span></summary><p><span class="ar">لا. دوزنها يعمل على جوالات أندرويد فقط.</span><span class="en">No. Dozenha works on Android phones only.</span></p></details>
   <details><summary><span class="ar">لماذا أحتاج Firefox؟</span><span class="en">Why do I need Firefox?</span></summary><p><span class="ar">لأن تطبيق يوتيوب لا يسمح بأي تحكم في الصوت. Firefox يسمح لدوزنها بالعمل داخل يوتيوب بطريقة نظامية. تثبّته مرة واحدة فقط، و تطبيق دوزنها يرشدك خطوة بخطوة.</span><span class="en">Because the YouTube app doesn’t allow any control over its sound. Firefox lets Dozenha work inside YouTube in a supported way. You install it once, and the Dozenha app guides you step by step.</span></p></details>
   <details><summary><span class="ar">إذا غيّرت جوالي، هل أشترك من جديد؟</span><span class="en">If I change phones, do I subscribe again?</span></summary><p><span class="ar">لا. الاشتراك مرتبط بحساب Google الذي اشتريت به، فيعمل على جوالك الجديد عندما تستخدم نفس الحساب.</span><span class="en">No. Your subscription is tied to the Google account you bought it with, so it works on your new phone with the same account.</span></p></details>
@@ -217,5 +219,11 @@ footer a{color:var(--muted)}
   apply();
 })();
 </script>
+<script>/* روابط الأسفل في سطر واحد: يصغر خطها قليلاً إذا لم تتسع */
+(function(){function fit(){var b=document.querySelector('footer .flinks');if(!b)return;var a=[].filter.call(b.querySelectorAll('a'),function(x){return x.offsetParent});if(!a.length)return;a.forEach(function(x){x.style.fontSize='';x.style.padding=''});var fs=parseFloat(getComputedStyle(a[0]).fontSize),n=0;function one(){return a[a.length-1].offsetTop===a[0].offsetTop}while(!one()&&n++<10){fs-=.5;a.forEach(function(x){x.style.fontSize=fs+'px';x.style.padding='0 6px'})}}
+addEventListener('load',fit);addEventListener('resize',fit);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#langbtn'))setTimeout(fit,50)})})();</script>
+<script>/* كل العناوين في سطر واحد على الجوال: إذا لم يتسع العنوان يصغر خطه قليلاً حتى يتسع */
+(function(){function fit(){if(innerWidth>700)return;[].forEach.call(document.querySelectorAll('h1,h2,h3'),function(h){if(!h.offsetParent)return;h.style.removeProperty('font-size');h.style.whiteSpace='nowrap';var fs=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>h.clientWidth+1&&fs>15&&n++<40){fs-=.5;h.style.setProperty('font-size',fs+'px','important')}})}
+addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#langbtn'))setTimeout(fit,50)})})();</script>
 </body>
 </html>
