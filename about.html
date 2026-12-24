@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var t=null,app=false;try{var q=location.search+"&"+(location.hash.split("?")[1]||"");t=(q.match(/[?&]theme=(dark|light)/)||[])[1]||sessionStorage.getItem("dzTheme");if(t)sessionStorage.setItem("dzTheme",t);if(/[?&]lang=(ar|en)/.test(q)&&/[?&]theme=/.test(q))sessionStorage.setItem("dzApp","1");app=sessionStorage.getItem("dzApp")==="1";}catch(e){}if(t)document.documentElement.setAttribute("data-theme",t);if(app)document.documentElement.classList.add("from-app");if(app&&/; wv\)/.test(navigator.userAgent))document.documentElement.classList.add("in-app-wv");})();</script>
+<script>(function(){var t=null,app=false;try{var q=location.search+"&"+(location.hash.split("?")[1]||"");t=(q.match(/[?&]theme=(dark|light)/)||[])[1]||sessionStorage.getItem("dzTheme");if(t)sessionStorage.setItem("dzTheme",t);if(/[?&]lang=(ar|en)/.test(q)&&/[?&]theme=/.test(q))sessionStorage.setItem("dzApp","1");app=sessionStorage.getItem("dzApp")==="1";}catch(e){}if(t)document.documentElement.setAttribute("data-theme",t);if(app)document.documentElement.classList.add("from-app");if(app&&/; wv\)/.test(navigator.userAgent))document.documentElement.classList.add("in-app-wv");if(/DozenhaApp/.test(navigator.userAgent)&&/iPhone|iPad/.test(navigator.userAgent))document.documentElement.classList.add("dz-ios");})();</script>
 <script>(function(){try{if(!document.documentElement.classList.contains("from-app"))return;var wv=/; wv\)/.test(navigator.userAgent),mob=/Android|iPhone|Mobile/.test(navigator.userAgent);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank")return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();location.replace(u.href);},true);document.addEventListener("DOMContentLoaded",function(){var l=document.getElementById("langbtn");if(!l||(mob&&!wv))return;var en=document.documentElement.lang==="en"||document.body.classList.contains("lang-en");var b=document.createElement("button");b.className="backapp";b.type="button";b.dir=en?"ltr":"rtl";b.innerHTML=(en?'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')+"<span>"+(en?"Back":"رجوع")+"</span>";b.style.cssText="display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:800;font-size:14px;white-space:nowrap;flex-shrink:0;cursor:pointer";b.onclick=function(){if(wv){history.back();return;}window.close();setTimeout(function(){history.back();},300);};l.parentNode.insertBefore(b,l.parentNode.firstChild);});}catch(e){}})();</script>
 <title>من نحن – دوزنها</title>
 <meta name="description" content="Control the pitch & speed of any song — from YouTube, WhatsApp or your device">
@@ -135,7 +135,7 @@ input::placeholder{color:var(--muted);opacity:1}
 @media (max-width:640px){nav .links{gap:10px;font-size:13px}.hero h1{font-size:32px}.hero p{font-size:17px}.brand span{display:none}}
 @media (max-width:400px){nav .wrap{gap:8px}nav .links{gap:7px;font-size:12px}.langbtn{min-width:34px!important;padding:0 6px!important}.brand img{width:28px;height:28px}}
 @media (max-width:480px){.doc h1{font-size:25px!important;line-height:1.35}.doc h2{font-size:19px!important}section h2{font-size:22px!important;line-height:1.4}}
-</style>
+.ios-only{display:none!important}html.dz-ios .ios-only{display:revert!important}html.dz-ios .and-only,html.dz-ios .notandroid{display:none!important}</style>
 </head>
 <body class="lang-ar" data-title-ar="من نحن – دوزنها" data-title-en="About – Dozenha">
 <nav><div class="wrap">
@@ -150,12 +150,12 @@ input::placeholder{color:var(--muted);opacity:1}
 <p><span class="ar">أردنا أداة بسيطة تفهم الموسيقي العربي: تحكّم دقيق بالطبقة، و تكرار للجمل الصعبة، و تحكّم بالسرعة للتمرين، و تعمل على الجوال الذي يحمله العازف في يده.</span><span class="en">We wanted a simple tool that understands the Arab musician: precise pitch control, looping for difficult phrases, tempo control for practice — on the phone a musician actually holds.</span></p>
 <p><span class="ar">دوزنها لكل مغنٍّ يبحث عن طبقته، و لكل عازف يريد أن يعزف مع أغنيته المفضّلة، و لكل مدرّس يريد أن يرسل لطلابه الأغنية على طبقة أصواتهم أو دوزان آلاتهم.</span><span class="en">Dozenha is for every singer looking for their key, every player who wants to play along with a favorite song, and every teacher who wants to send students a song in a key that suits their voices or instruments.</span></p>
 <h2><span class="ar">التواصل</span><span class="en">Contact</span></h2>
-<p><span class="ar">لأي سؤال أو اقتراح، تواصل معنا عبر صفحة دوزنها في Google Play.</span><span class="en">For any question or suggestion, contact us through the Dozenha page on Google Play.</span></p>
+<p class="and-only"><span class="ar">لأي سؤال أو اقتراح، تواصل معنا عبر صفحة دوزنها في Google Play.</span><span class="en">For any question or suggestion, contact us through the Dozenha page on Google Play.</span></p><p class="ios-only"><span class="ar">لأي سؤال أو اقتراح، تواصل معنا عبر صفحة دوزنها في App Store.</span><span class="en">For any question or suggestion, contact us through the Dozenha page on the App Store.</span></p>
 </main>
 
 <footer><div class="wrap">
   <div class="flinks"><a href="index.html"><span class="ar">عن دوزنها</span><span class="en">Overview</span></a><a href="help.html"><span class="ar">الشرح</span><span class="en">Help</span></a><a href="about.html"><span class="ar">من نحن</span><span class="en">About</span></a><a href="privacy.html"><span class="ar">الخصوصية</span><span class="en">Privacy</span></a><a href="terms.html"><span class="ar">الشروط</span><span class="en">Terms</span></a></div>
-  <span class="fmeta">© 2026 <span class="ar">دوزنها · لجوالات أندرويد</span><span class="en">Dozenha · For Android phones</span></span>
+  <span class="fmeta">© 2026 <span class="and-only"><span class="ar">دوزنها · لجوالات أندرويد</span><span class="en">Dozenha · For Android phones</span></span><span class="ios-only"><span class="ar">دوزنها</span><span class="en">Dozenha</span></span></span>
 </div></footer>
 <script>
 (function(){
